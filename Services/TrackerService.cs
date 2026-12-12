@@ -1,3 +1,4 @@
+using PersonalTracker.Exceptions;
 using PersonalTracker.Interfaces;
 using PersonalTracker.Models;
 
@@ -141,9 +142,15 @@ namespace PersonalTracker.Services
             _storageService.SaveRecords(_records);
         }
 
-        public TrackerItem? GetRecordById(int id)
+        public TrackerItem GetRecordById(int id)
         {
-            return _storageService.GetTrackerItem(id);
+            TrackerItem? item = _storageService.GetTrackerItem(id);
+            if (item == null)
+            {
+                throw new RecordNotFoundException(id);
+            }
+
+            return item;
         }
 
         private int GenerateNextId()

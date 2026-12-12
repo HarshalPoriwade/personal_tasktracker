@@ -1,3 +1,4 @@
+using PersonalTracker.Exceptions;
 using PersonalTracker.Interfaces;
 using PersonalTracker.Models;
 using PersonalTracker.Services;
@@ -228,15 +229,20 @@ namespace PersonalTracker
             Console.WriteLine();
             Console.WriteLine("--- Get Record by ID ---");
             int id = 2;
-            TrackerItem? item = trackerService.GetRecordById(id);
 
-            if (item == null)
+            try
             {
-                Console.WriteLine("No record found with ID " + id + ".");
-                return;
+                TrackerItem item = trackerService.GetRecordById(id);
+                PrintRecords(new List<TrackerItem> { item });
             }
-
-            PrintRecords(new List<TrackerItem> { item });
+            catch (RecordNotFoundException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            finally
+            {
+                Console.WriteLine("Lookup completed.");
+            }
         }
 
         private static void PrintRecords(List<TrackerItem> records)
