@@ -154,18 +154,7 @@ namespace PersonalTracker.Services
 
         private int GenerateNextId()
         {
-            // Find the highest existing ID and add 1 so deleting earlier records never causes duplicate IDs.
-            int maxId = 0;
-
-            foreach (TrackerItem item in _records)
-            {
-                if (item.Id > maxId)
-                {
-                    maxId = item.Id;
-                }
-            }
-
-            return maxId + 1;
+            return _records.Count == 0 ? 1 : _records.Max(item => item.Id) + 1;
         }
     }
 }
