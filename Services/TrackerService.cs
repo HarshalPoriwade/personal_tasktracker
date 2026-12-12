@@ -1,4 +1,5 @@
 using PersonalTracker.Exceptions;
+using PersonalTracker.Extensions;
 using PersonalTracker.Interfaces;
 using PersonalTracker.Models;
 
@@ -87,9 +88,7 @@ namespace PersonalTracker.Services
 
         public decimal CalculateTotalExpenses()
         {
-            return _records
-                .Where(item => item.Type.Equals("Expense", StringComparison.OrdinalIgnoreCase))
-                .Sum(item => item.Amount);
+            return _records.TotalExpenseAmount();
         }
 
         public List<TrackerItem> SortByDate(bool ascending)
