@@ -1,11 +1,9 @@
-using PersonalTracker.Models;
-
 namespace PersonalTracker.Interfaces
 {
-    public interface IStorageService
+    public interface IStorageService<T>
     {
-        void SaveRecords(List<TrackerItem> records);
-        List<TrackerItem> LoadRecords();
-        TrackerItem? GetTrackerItem(int id);
+        void SaveRecords(List<T> records);
+        List<T> LoadRecords();
+        T? GetTrackerItem(Func<T, bool> predicate);
     }
 }

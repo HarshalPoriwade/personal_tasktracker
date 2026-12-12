@@ -1,11 +1,10 @@
 using System.Text.Json;
 using PersonalTracker.Interfaces;
-using PersonalTracker.Models;
 
 namespace PersonalTracker.Services
 {
     // Saves and loads tracker records using a local JSON file.
-    public class JsonStorageService : IStorageService
+    public class JsonStorageService<T> : IStorageService<T>
     {
         
         private readonly string _filePath;
@@ -15,7 +14,7 @@ namespace PersonalTracker.Services
             _filePath = filePath;
         }
 
-        public void SaveRecords(List<TrackerItem> records)
+        public void SaveRecords(List<T> records)
         {
             try
             {
@@ -34,14 +33,14 @@ namespace PersonalTracker.Services
             }
         }
 
-        public List<TrackerItem> LoadRecords()
+        public List<T> LoadRecords()
         {
             try
             {
                 // If records.json does not exist yet (first run), start with an empty list.
                 if (!File.Exists(_filePath))
                 {
-                    return new List<TrackerItem>();
+                    return new List<T>();
                 }
 
                 string json = File.ReadAllText(_filePath);
@@ -49,14 +48,14 @@ namespace PersonalTracker.Services
                 // If the file is blank, return an empty list instead of crashing.
                 if (string.IsNullOrWhiteSpace(json))
                 {
-                    return new List<TrackerItem>();
+                    return new List<T>();
                 }
 
-                List<TrackerItem>? loadedRecords = JsonSerializer.Deserialize<List<TrackerItem>>(json);
+                List<T>? loadedRecords = JsonSerializer.Deserialize<List<T>>(json);
 
                 if (loadedRecords == null)
                 {
-                    return new List<TrackerItem>();
+                    return new List<T>();
                 }
 
                 return loadedRecords;
@@ -64,14 +63,14 @@ namespace PersonalTracker.Services
             catch (Exception ex)
             {
                 Console.WriteLine("Error loading records from file: " + ex.Message);
-                return new List<TrackerItem>();
+                return new List<T>();
             }
         }
 
-        public TrackerItem? GetTrackerItem(int id)
+        public T? GetTrackerItem(Func<T, bool> predicate)
         {
-            List<TrackerItem> LoadRecord=LoadRecords();
-            return LoadRecord.FirstOrDefault(x=>x.Id==id);
+            List<T> loadRecord = LoadRecords();
+            return loadRecord.FirstOrDefault(predicate);
         }
     }
 }

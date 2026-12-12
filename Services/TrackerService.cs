@@ -8,9 +8,9 @@ namespace PersonalTracker.Services
     public class TrackerService
     {
         private readonly List<TrackerItem> _records;
-        private readonly IStorageService _storageService;
+        private readonly IStorageService<TrackerItem> _storageService;
 
-        public TrackerService(IStorageService storageService)
+        public TrackerService(IStorageService<TrackerItem> storageService)
         {
             _storageService = storageService;
             // Automatically load previously saved records when the app starts.
@@ -144,7 +144,7 @@ namespace PersonalTracker.Services
 
         public TrackerItem GetRecordById(int id)
         {
-            TrackerItem? item = _storageService.GetTrackerItem(id);
+            TrackerItem? item = _storageService.GetTrackerItem(x => x.Id == id);
             if (item == null)
             {
                 throw new RecordNotFoundException(id);

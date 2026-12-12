@@ -9,7 +9,7 @@ namespace PersonalTracker
     {
         public static void Main(string[] args)
         {
-            IStorageService storageService = new JsonStorageService("records.json");
+            IStorageService<TrackerItem> storageService = new JsonStorageService<TrackerItem>("records.json");
             TrackerService trackerService = new TrackerService(storageService);
 
             RunMenu(trackerService);
